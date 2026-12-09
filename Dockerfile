@@ -73,7 +73,7 @@ COPY pyproject.toml uv.lock .python-version ./
 COPY vendor/ vendor/
 
 # Resolve and install the dependency closure into /opt/venv.
-RUN --mount=type=cache,target=/root/.cache/uv \
+RUN --mount=type=cache,id=s/284585bd-0eaf-470e-a5fe-8f6611006f4d-/root/.cache/uv,target=/root/.cache/uv \
     extras="--extra kumo"; \
     if [ "$WITH_FABRIC" = "true" ]; then extras="$extras --extra fabric"; fi \
  && uv sync --no-dev --no-install-project $extras
